@@ -280,6 +280,7 @@ let
     firefox-addons.canvasblocker
     firefox-addons.user-agent-string-switcher
     firefox-addons.lockedin-yt # Disable youtube shorts and other YT related distractions
+    firefox-addons.cookies-txt # Exports all cookies to a Netscape HTTP Cookie File, as used by curl, wget, and youtube-dl, among others.
   ];
 in
 {
