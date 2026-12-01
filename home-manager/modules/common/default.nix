@@ -11,6 +11,7 @@ in
   imports = [
     ./shell_bash.nix
     ./shell_zsh.nix
+    ./nvidia_driver.nix
   ];
   config = (lib.mkMerge [
     (lib.mkIf (gitCfg.username != null) {

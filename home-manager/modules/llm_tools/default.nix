@@ -2,5 +2,7 @@
 {
   imports = [
     ./claude
+    ./opencode
+    ./ollama
   ];
 }

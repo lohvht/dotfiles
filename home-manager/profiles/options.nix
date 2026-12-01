@@ -70,6 +70,16 @@ in
             ["amdgpu" "nouveau" "nvidia"]
           example:
             driver = "amdgpu";
+
+          When any GPU uses `"nvidia"` on Linux, the host's installed NVIDIA driver is picked up
+          automatically: its version comes from the `libnvidia-ml.so.<version>` file in `/usr/lib`,
+          `/usr/lib64` or `/usr/lib/x86_64-linux-gnu`, and the matching driver libraries are set up
+          via `targets.genericLinux.gpu.nvidia` (needs `--impure`). If no such file exists, the
+          switch fails and asks you to install the distro's native NVIDIA driver first.
+
+          Nix-installed apps built with GPU support can then use the NVIDIA GPU (e.g. NVENC in HandBrake), but only after
+          running the `sudo .../non-nixos-gpu-setup` command printed during the switch. Run it again
+          whenever the switch says the GPU drivers need an update, e.g. after a driver upgrade.
       '';
     };
     networkInterface = lib.mkOption {
@@ -244,6 +254,19 @@ in
       claude = {
         enable = lib.mkEnableOption "enable claude-code";
         noOverrideSettings = lib.mkEnableOption "don't override settings with nix managed claude-code setting";
+      };
+      opencode = {
+        enable = lib.mkEnableOption "enable opencode";
+        noOverrideSettings = lib.mkEnableOption "don't override settings with nix managed opencode setting";
+      };
+      ollama = {
+        enable = lib.mkEnableOption "run a local ollama server for offline LLMs";
+        models = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          example = [ "qwen3.6:35b" ];
+          description = "ollama models (as named in `ollama list`) to offer in opencode; pull them yourself";
+        };
       };
       agentToolkit = {
         enable = lib.mkEnableOption "link the skills from github:eai-org/agent-toolkit";

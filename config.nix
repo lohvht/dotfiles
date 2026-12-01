@@ -3,4 +3,5 @@
 {
   # Allow installation of non-free pkgs
   allowUnfree = true;
+  nvidia.acceptLicense = true;
 }

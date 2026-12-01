@@ -48,6 +48,14 @@
     };
     llmTools = {
       claude.enable = true;
+      # opencode.enable = false;
+      # ollama = {
+      #   enable = false;
+      #   Model names
+      #   models = [
+      #     "qwen3.6:35b"
+      #   ];
+      # };
       agentToolkit.enable = true;
       agentToolkit.rules.enable = true;
     };
