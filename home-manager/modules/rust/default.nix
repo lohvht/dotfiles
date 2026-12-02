@@ -56,7 +56,13 @@ in
           # component for the actual `rust-analyzer` via
           # `rustup component add rust-src`
           # as highlighted here: https://rust-analyzer.github.io/manual.html#installation
-          pkgs.nix-vscode-extensions.vscode-marketplace.rust-lang.rust-analyzer
+
+          # TODO: Revert back to `nix-vscode-extensions`. This is often the latest
+          # but at time of writing
+          # `pkgs.vscodium` version lags behind 1.144 and as such
+          # cannot use the latest rust-analyzer extension
+          # pkgs.nix-vscode-extensions.vscode-marketplace.rust-lang.rust-analyzer
+          pkgs.vscode-extensions.rust-lang.rust-analyzer
         ];
       };
     })
