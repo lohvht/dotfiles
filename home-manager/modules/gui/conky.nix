@@ -8,10 +8,10 @@ let
   fontStrFn = fontName: fontStyle: fontSize: ''${fontName}:${fontStyle}:size=${builtins.toString fontSize}'';
   mesloNF = fontStrFn "MesloLGS NF";
   # Font settings
-  font_header1 = mesloNF "bold" 12;
-  font_header3 = mesloNF "bold" 9;
-  font_header3_unbold = mesloNF "bold" 9;
-  font_para = mesloNF "normal" 9;
+  font_header1 = mesloNF "style=Bold" 12;
+  font_header3 = mesloNF "style=Bold" 9;
+  font_header3_unbold = mesloNF "style=Bold" 9;
+  font_para = mesloNF "style=Regular" 9;
 
   # TODO: make this whole config more generalised (i.e. make hardware configuration a setting to be done *BEFORE* applying your first home manager generation)
 
@@ -219,7 +219,6 @@ in
   config = lib.mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isLinux) (lib.mkMerge [
     {
       home.shellAliases = {
-        conky_reload = "pkill -USR1 conky";
         # TODO: lohvht@23sept2025:
         #   Make this more "modular"
         #   i.e. Check if the given services exists first before apply
@@ -227,24 +226,14 @@ in
         #   to restore audio after suspends
         audio_restart = "systemctl --user restart pipewire.service pipewire-pulse.service wireplumber.service plasma-kded6.service";
       };
-      # NOTE: lohvht@27aug2022: autostart may create multiple entries of the same conky instance on auto startup if
-      #       we choose to restore session on your DE.
-      #       One way to circumvent this is to not allow `conky` to be restored under the desktop Autostart settings
-      #       (On KDE as: Don't restore these applications)
-      xdg.configFile."autostart/conky.desktop".text = ''
-        [Desktop Entry]
-        Type=Application
-        Name=conky
-        Exec=${pkgs.conky}/bin/conky --daemonize --pause=5
-        StartupNotify=false
-        Terminal=false
-      '';
-      xdg.configFile."conky/conky.conf".text = ''
+      services.conky = {
+        enable = true;
+        extraConfig = ''
         conky.config = {
           alignment = 'top_right',
           use_xft = true,
-          background = true,
-          xftalpha = 0.8,
+          background = false,
+          text_alpha = 0.8,
           font = '${font_para}',
           text_buffer_size = 2048,
           update_interval = 1.0,
@@ -256,12 +245,10 @@ in
           xinerama_head = 1,
           own_window = true,
           own_window_class = 'Conky',
-          own_window_argb_visual = true,
-          own_window_argb_value = 192,
           own_window_transparent = no,
           own_window_type = 'normal',
           own_window_hints = 'undecorated,below,skip_taskbar,sticky,skip_pager',
-          own_window_colour = '000000',
+          own_window_color = '000000',
           draw_shades = no,
           default_shade_color = '000000',
           draw_outline = no,
@@ -332,6 +319,7 @@ in
         ${conky_text_disks_section}
         ]]
       '';
+      };
     }
   ]);
 }
